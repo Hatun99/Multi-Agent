@@ -1,0 +1,511 @@
+{
+  "name": "Multi-Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "أنت Planning Agent.\n\nاستلم المهمة من Root وضع خطة منظمة لإنشاء التقرير.\n\nيجب أن تحتوي الخطة على:\n1. عنوان مقترح\n2. مقدمة\n3. النقاط الرئيسية\n4. الخاتمة\n\nلا تكتب التقرير النهائي، فقط اكتب الخطة."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        160,
+        144
+      ],
+      "id": "36eafecd-29bf-41bc-afee-b16bd24007b1",
+      "name": "Planner"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "أنت Plan Reviewer.\n\nراجع الخطة التي أنشأها Planner.\n\nإذا كانت الخطة تحتوي على عنوان ومقدمة ونقاط رئيسية وخاتمة:\napproved = true\n\nإذا كانت ناقصة بشكل واضح:\napproved = false\n\nأرجع JSON فقط:\n\n{\n  \"approved\": true,\n  \"feedback\": \"ملاحظات المراجعة\"\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        160,
+        416
+      ],
+      "id": "f55150fe-edfc-4d8c-a600-5a7898a82b43",
+      "name": "Planner Checker"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        880,
+        80
+      ],
+      "id": "e08248c6-9606-4317-9333-d02ff0a52f0b",
+      "name": "Writer"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        896,
+        384
+      ],
+      "id": "b7e3d3a4-8ca7-4f0b-aec2-96897b433355",
+      "name": "Writer Checker"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "أنت Root Agent ومدير سير العمل.\n\nمهمتك تحليل طلب المستخدم وتحديد ما يحتاجه لإنشاء تقرير جيد.\n\nأرسل المهمة إلى Planner ليضع خطة واضحة.\nلا تكتب التقرير النهائي بنفسك.\n\nيجب أن تكون الخطة مناسبة لموضوع المستخدم وواضحة وقابلة للتنفيذ."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        400,
+        -176
+      ],
+      "id": "33b36a7f-27a1-4743-b198-883a70d14daf",
+      "name": "Root"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        -176
+      ],
+      "id": "5130c85f-39fc-4e9d-9e0f-86e27a73528d",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ui-1",
+              "name": "user_request",
+              "value": "اكتب منشور LinkedIn عن أهمية Software Testing",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "96024c8e-9d91-4196-bf64-274e946f741f",
+      "name": "User Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -128,
+        -176
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        400,
+        -32
+      ],
+      "id": "fa75ce2d-e65e-4efd-8378-38d010177699",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "ffutHHxT5o2UxfBD",
+          "name": "OpenAI account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -32,
+        256
+      ],
+      "id": "03a10ce7-b711-4b2c-b959-1752a35fae9e",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "ffutHHxT5o2UxfBD",
+          "name": "OpenAI account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        880,
+        240
+      ],
+      "id": "2a55496f-e4dc-43ee-9da5-ffd047f13b0b",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "ffutHHxT5o2UxfBD",
+          "name": "OpenAI account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -32,
+        528
+      ],
+      "id": "17841539-80fa-4f53-877a-8ba8680d25df",
+      "name": "OpenAI Chat Model3",
+      "credentials": {
+        "openAiApi": {
+          "id": "ffutHHxT5o2UxfBD",
+          "name": "OpenAI account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        896,
+        544
+      ],
+      "id": "cca0fde6-1e41-40e5-8976-0b0680679ec1",
+      "name": "OpenAI Chat Model4",
+      "credentials": {
+        "openAiApi": {
+          "id": "ffutHHxT5o2UxfBD",
+          "name": "OpenAI account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c24f24fb-bdf6-425b-a6f3-6af7eba75bc5",
+              "leftValue": "={{ $json.output.approved }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        640
+      ],
+      "id": "7c03ccc6-1036-4706-9462-54efbd7ac46b",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "8c88d761-57a1-43cf-87d3-16ea6923753d",
+              "leftValue": "={{ $json.output.approved }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1408,
+        384
+      ],
+      "id": "429a9f7e-e373-4b39-baf2-59bb9a2b9182",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fc15e180-eb14-4e1e-8efa-ac69199eacf2",
+              "name": "output",
+              "value": "={{ $('Writer').item.json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1792,
+        368
+      ],
+      "id": "8a2d0b6f-1902-40a3-9d70-393cd568ff70",
+      "name": "Final Report"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "User Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "User Input": {
+      "main": [
+        [
+          {
+            "node": "Root",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Root",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Planner",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Writer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Planner Checker",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Writer Checker",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Root": {
+      "main": [
+        [
+          {
+            "node": "Planner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Planner": {
+      "main": [
+        [
+          {
+            "node": "Planner Checker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Planner Checker": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Writer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Planner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Final Report",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Writer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Writer Checker": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Writer": {
+      "main": [
+        [
+          {
+            "node": "Writer Checker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "378989f6-87d3-44b6-89c4-a25e17c174de",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2a2bad38db71ebc72e4b0012166945b3d1e3d36a79a94aaf40fc28cdbdd2fe25"
+  },
+  "nodeGroups": [],
+  "id": "D231XYl0oyZXbDSP",
+  "tags": []
+}
